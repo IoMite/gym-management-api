@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "Gym Management API",
+    "description": "Contoh koleksi untuk menguji endpoint FastAPI + PostgreSQL (gym_db). Ubah email pada POST agar belum terdaftar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Home",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/"
+          }
+        },
+        {
+          "name": "Check Database",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/health/database"
+          }
+        }
+      ]
+    },
+    {
+      "name": "A. CRUD Members",
+      "item": [
+        {
+          "name": "Get All Members",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/members"
+          }
+        },
+        {
+          "name": "Get Member by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/members/1"
+          }
+        },
+        {
+          "name": "Create Member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Eko Prasetyo\",\n  \"email\": \"eko.p@email.com\",\n  \"phone\": \"085688889999\",\n  \"join_date\": \"2026-04-20\",\n  \"trainer_id\": 2\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/api/members"
+          }
+        },
+        {
+          "name": "Update Member (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Eko Prasetyo Jaya\",\n  \"phone\": \"085700001111\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/api/members/1"
+          }
+        },
+        {
+          "name": "Delete Member",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/members/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "B. Trainers",
+      "item": [
+        {
+          "name": "Get All Trainers",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/trainers"
+          }
+        },
+        {
+          "name": "Get Trainer by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/trainers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "C. Member + Subscription + Plan",
+      "item": [
+        {
+          "name": "Get All Members With Subscriptions",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/members/with-subscriptions"
+          }
+        },
+        {
+          "name": "Get Member With Subscriptions by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/members/2/subscriptions"
+          }
+        }
+      ]
+    }
+  ]
+}
